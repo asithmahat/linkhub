@@ -1,0 +1,62 @@
+:root {
+    --bg: #1f1f1f;
+    --card: #131313;
+    --accent: #39ff14;
+    --accent-soft: rgba(57, 255, 20, 0.18);
+
+}
+
+body {
+    margin: 0;                             /* Remove default browser margin */
+    min-height: 100vh;                     /* Make body at least full screen height */
+    display: flex;                         /* Use flexbox for centering */
+    align-items: center;                   /* Center vertically */
+    justify-content: center;               /* Center horizontally */
+    background: var(--bg);                 /* Use the bg color variable */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #ffffff;                        /* Default text color for the page */
+}
+
+.app-shell {
+    background: var(--card);               /* Use the card color variable */
+    width: min(480px, 100% - 2rem);        /* Max 480px, but shrink on small screens */
+    border-radius: 24px;                   /* Rounded corners */
+    padding: 24px;                         /* Space inside the card */
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7);  /* Soft shadow under the card */
+    display: flex;                         /* Stack children vertically */
+    flex-direction: column;
+    gap: 16px;                             /* Space between hero, links, footer etc */
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;                    /* Place logo and text side by side */
+    align-items: center;              /* Vertically align logo and text */
+    gap: 16px;                        /* Space between logo and text */
+    padding-bottom: 8px;              /* Slight spacing from section below */
+    border-bottom: 1px solid rgba(255,255,255,0.08);  /* A soft divider line */
+}
+
+.hero-logo {
+    width: 64px;
+    height: 64px;
+    background: #333;                 /* Placeholder color */
+    border-radius: 50%;               /* Makes it a perfect circle */
+}
+
+.hero-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-name {
+    margin: 0;                        /* Remove default spacing */
+    font-size: 1.4rem;                /* Slightly bigger text */
+    font-weight: 600;
+}
+
+.hero-role {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.7;                     /* Softer look */
+}
