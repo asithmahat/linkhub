@@ -60,3 +60,58 @@ body {
     font-size: 0.9rem;
     opacity: 0.7;                     /* Softer look */
 }
+
+/* LINKS SECTION WRAPPER */
+.links-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;                         /* Space between Social and Work groups */
+    margin-top: 8px;
+}
+
+/* One group of links */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Group title */
+.section-title {
+    margin: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+}
+
+/* Container for the list of rows */
+.links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Single clickable row */
+.link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    text-decoration: none;
+    color: inherit;                    /* Use the body text color */
+    font-size: 0.95rem;
+}
+
+/* Main link text */
+.link-label {
+    font-weight: 500;
+}
+
+/* Right side smaller hint */
+.link-hint {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
