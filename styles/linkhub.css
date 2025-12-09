@@ -8,6 +8,7 @@
 
 body {
     margin: 0;                             /* Remove default browser margin */
+    padding: 0;
     min-height: 100vh;                     /* Make body at least full screen height */
     display: flex;                         /* Use flexbox for centering */
     align-items: center;                   /* Center vertically */
@@ -22,10 +23,11 @@ body {
     width: min(480px, 100% - 2rem);        /* Max 480px, but shrink on small screens */
     border-radius: 24px;                   /* Rounded corners */
     padding: 24px;                         /* Space inside the card */
-    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7);  /* Soft shadow under the card */
+    box-shadow: 0 0px 10px 5px rgba(43, 43, 43, 0.7);  /* Soft shadow under the card */
     display: flex;                         /* Stack children vertically */
     flex-direction: column;
     gap: 16px;                             /* Space between hero, links, footer etc */
+    margin: 20px 0;
 }
 
 /* HERO SECTION */
@@ -67,6 +69,18 @@ body {
     flex-direction: column;
     gap: 20px;                         /* Space between Social and Work groups */
     margin-top: 8px;
+
+    /* animation for show or hide */
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+    max-height: 1000px;                /* large enough to fit content */
+    opacity: 1;
+    overflow: hidden;                  /* hide content when collapsed */
+}
+
+.links-wrapper.hidden {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* One group of links */
@@ -114,4 +128,67 @@ body {
 .link-hint {
     font-size: 0.8rem;
     opacity: 0.7;
+}
+
+
+
+/* FLOATING TOGGLE */
+.floating-toggle {
+    display: flex;
+    justify-content: center;           /* Center the button horizontally */
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.toggle-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;              /* Full pill shape */
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--accent-soft);    /* Use the accent color variable */
+    color: #e9ffe9;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.toggle-button:hover {
+    box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.35);
+    transform: translateY(-1px);
+}
+
+.toggle-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.toggle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #39ff14;
+}
+
+.toggle-label {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding-top: 12px;
+    opacity: 0.6;                       /* Make footer softer */
+    font-size: 0.8rem;                   /* Small, unobtrusive */
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 12px;
+}
+
+.footer-text {
+    margin: 0;
+    line-height: 1.4;
 }
